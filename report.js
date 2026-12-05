@@ -1,15 +1,26 @@
-const reports = {
-  USD: { gain: "+1,896.65", value: "9,651.10", cost: "7,754.45", ratio: "80.35%" },
-  CAD: { gain: "+119.00", value: "678.00", cost: "559.00", ratio: "82.45%" }
-};
-const buttons = document.querySelectorAll("[data-code]");
-for (const button of buttons) {
-  button.addEventListener("click", () => {
-    const report = reports[button.dataset.code];
-    for (const key of ["gain", "value", "cost"]) {
-      document.getElementById(key).textContent = report[key];
-    }
-    document.getElementById("basis").style.width = report.ratio;
-    for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
-  });
-}
+// The sample statement records amounts in cents to preserve exact totals.
+const positions = [
+  { symbol: "GCM", currency: "CAD", cost: 55900, value: 67800 },
+  { symbol: "STAR", currency: "USD", cost: 244400, value: 272550 },
+  { symbol: "TTD", currency: "USD", cost: 531045, value: 692560 }
+];
+const amount = cents => (cents / 100).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+document.querySelector("#run-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const currency = document.querySelector("#currency").value;
+  const holdings = positions.filter(row => row.currency === currency);
+  const total = holdings.reduce((sum, row) => sum + row.value - row.cost, 0);
+  const output = document.querySelector("#output");
+  const heading = document.createElement("h4");
+  heading.textContent = currency + " " + amount(total) + " unrealized gain";
+  const breakdown = document.createElement("ul");
+  for (const row of holdings) {
+    const item = document.createElement("li");
+    item.textContent = row.symbol + " · " + amount(row.value) + " market value − " + amount(row.cost) + " cost = " + amount(row.value - row.cost);
+    breakdown.append(item);
+  }
+  const link = document.createElement("a");
+  link.href = "holdings-report.html";
+  link.textContent = "Compare with the original report ↗";
+  output.replaceChildren(heading, breakdown, link);
+});

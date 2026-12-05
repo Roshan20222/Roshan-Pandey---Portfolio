@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b0e"><title>E-Commerce Admin Dashboard | Roshan Pandey</title><script src="theme.js?v=2"></script><link rel="stylesheet" href="style.css?v=2"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="./">Roshan Pandey</a><nav aria-label="Main navigation"><a href="./#work">Projects</a><a href="./#experience">Research</a><a href="./#contact">Contact</a><button data-theme-toggle aria-label="Dark mode" type="button">Dark mode</button></nav></header>
+<main id="main"><a class="back" href="./#work">← All projects</a>
+<section class="intro"><small>Data analysis &amp; reporting</small><h1>E-Commerce Admin Dashboard</h1><p class="lead">I built a web app for store staff to review sales, find orders and manage products. The sales charts use sample data, while staff sign-in and operational records use Firebase.</p><div class="actions"><a class="primary" href="#sample">View sample output ↓</a><a href="https://roshan20222.github.io/ecommerce-admin-dashboard/">Open dashboard sign-in ↗</a></div></section>
+<section><h2>How I built it</h2><ol class="flow"><li><h3>Prepare the data</h3><p>I defined TypeScript records for orders, products and chart data. The sales demo uses seven days of revenue and order counts.</p></li>
+<li><h3>Build the views</h3><p>I used React and Recharts for the dashboard and added screens for orders, products and staff profiles.</p></li>
+<li><h3>Set permissions</h3><p>Firebase handles sign-in. Firestore rules control which records viewers, editors and admins can read or change.</p></li></ol></section>
+<section id="sample"><h2>What the dashboard shows</h2><p>Here’s one week from the dashboard’s sample dataset. October 25 had the most orders (73) and the highest revenue (6,100). You can inspect this output without signing in.</p><figure><figcaption>Orders per day · sample data</figcaption><div class="barrow"><span>Oct 20</span><meter min="0" max="80" value="42" aria-label="Orders on October 20"></meter><b>42</b></div>
+<div class="barrow"><span>Oct 21</span><meter min="0" max="80" value="51" aria-label="Orders on October 21"></meter><b>51</b></div>
+<div class="barrow"><span>Oct 22</span><meter min="0" max="80" value="47" aria-label="Orders on October 22"></meter><b>47</b></div>
+<div class="barrow"><span>Oct 23</span><meter min="0" max="80" value="66" aria-label="Orders on October 23"></meter><b>66</b></div>
+<div class="barrow"><span>Oct 24</span><meter min="0" max="80" value="59" aria-label="Orders on October 24"></meter><b>59</b></div>
+<div class="barrow"><span>Oct 25</span><meter min="0" max="80" value="73" aria-label="Orders on October 25"></meter><b>73</b></div>
+<div class="barrow"><span>Oct 26</span><meter min="0" max="80" value="68" aria-label="Orders on October 26"></meter><b>68</b></div></figure></section>
+<section><h2>Run the app locally</h2><p>With Git, Node.js and npm installed, open a terminal and run:</p><pre><code>git clone https://github.com/Roshan20222/ecommerce-admin-dashboard.git
+cd ecommerce-admin-dashboard
+npm install
+npm run dev</code></pre><p>Open the local URL printed by Vite. To sign in, connect your own Firebase project, enable email/password authentication and create a staff profile. The repository guide lists the settings and access rules. To check the app locally, run <code>npm test</code> and <code>npm run build</code>.</p><div class="actions"><a href="https://github.com/Roshan20222/ecommerce-admin-dashboard#getting-started">Read the setup guide ↗</a><a href="https://github.com/Roshan20222/ecommerce-admin-dashboard/blob/main/src/services/mockData.ts">Inspect the sample data ↗</a></div></section></main>
+<footer>Roshan Pandey · Kathmandu, Nepal <a href="Roshan-Pandey-CV.pdf">View CV</a></footer></body></html>
