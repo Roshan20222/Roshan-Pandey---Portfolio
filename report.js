@@ -24,3 +24,4 @@ document.querySelector("#run-form").addEventListener("submit", event => {
   link.textContent = "Compare with the original report ↗";
   output.replaceChildren(heading, breakdown, link);
 });
+document.querySelector("#run-form button").disabled = false;
